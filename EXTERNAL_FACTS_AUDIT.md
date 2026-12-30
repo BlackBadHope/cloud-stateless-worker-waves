@@ -48,3 +48,11 @@
 - **`gemini_batch_api_50pct_24h`:** Asynchronous `50%` cost reduction with 24-hour target turnaround (`https://aistudio.google.com/docs/batch-api.md`, `https://ai.google.dev/gemini-api/docs/batch-api`).
 - **`tpu_v5p_specs`:** `95 GiB` HBM, `2,765 GB/s` HBM bandwidth, `459 TFLOPS` BF16 per chip (`https://docs.cloud.google.com/tpu/docs/v5p`).
 - **`tpu_v6e_trillium_specs`:** `32 GiB` HBM (`31.25 GiB` usable modeled), `1,638 GB/s` HBM bandwidth, `918 TFLOPS` BF16, `1,836 TOPS` INT8 per chip (`https://docs.cloud.google.com/tpu/docs/v6e`).
+
+---
+
+## Post-Audit Owner-Approved Resolution (`2026-12-30`)
+
+Following owner review of the pre-alignment audit snapshot above (`external_facts_registry.json` preserved as the historical audit record), both discrepancies have been resolved across `paper.md`, `main.tex`, `README.md`, and `executive_memo_antigravity_pm.md`:
+1. **`gemini4_jan2027_cache_write_125x`:** Replaced `"explicit cache-write fee"` with `"default 1.25x implicit cache-write rate (with per-turn opt-out via cache_control={'mode': 'off'})"`, keeping all verified `c_pre = 1.25x` numerical results (`17.5%–19.6%` savings, `1.0075x` no-arbitrage floor) unchanged.
+2. **`gemini_deferred_tier_nov2026`:** Removed the unverified `"GA November 16, 2026"` date across all four documents, referring instead to verified 50%-discounted Flex inference and Batch APIs alongside SDK `ServiceTier` `"deferred"` support.
