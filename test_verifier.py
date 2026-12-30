@@ -14,7 +14,10 @@ from verify_engine_v3 import (
     FORBIDDEN_PATTERNS,
     PAPER_DIR,
     compute_client_scaling,
+    compute_t1_direct_cost,
     compute_tpu_economics,
+    compute_wave_cost,
+    evaluate_pricing_arbitrage,
     run_opsec_scan,
     simulate_coupled_waves,
     verify_no_arbitrage_pricing,
@@ -110,16 +113,18 @@ def test_proposition1_algebraic_zero_arbitrage_and_adversarial_counterexample() 
     assert j27["legit_k32_discount_pct"] > 17.0 and j27["legit_k100_discount_pct"] > 19.0
     assert check_algebraic_zero_arbitrage(pricing)["pass"] is True
 
-    # Adversarial counterexample: c_priv=0.70 opens ~12.1% arbitrage vs Uncached Tier-1 Direct
-    k, l_priv, l_sh, b_out, r_out = 100, 8000, 24000, 2000, 4.0
-    c_direct = k * (l_priv + r_out * b_out)
-    c_bad_wave = (
-        1.0 * l_sh
-        + 0.01 * l_sh
-        + (k - 1) * 0.05 * l_sh
-        + k * (0.70 * l_priv + 0.70 * r_out * b_out)
+    # Adversarial counterexample: c_priv=0.70, c_out=0.70 opens arbitrage vs Uncached Tier-1 Direct
+    # Invokes the real verifier pricing engine rather than re-computing inline arithmetic.
+    k, l_priv, l_sh, b_out, r_out = 100, 8.0, 24.0, 2.0, 4.0
+    c_direct = compute_t1_direct_cost([l_priv] * k, [b_out] * k, [0.0] * k, r_out=r_out)
+    c_bad_wave = compute_wave_cost(
+        k, l_sh, [l_priv] * k, [b_out] * k, [0.0] * k,
+        c_priv=0.70, c_out=0.70, r_out=r_out,
     )
     assert c_bad_wave < c_direct
+    bad_eval = evaluate_pricing_arbitrage(c_priv=0.70, c_out=0.70, r_out=r_out)
+    assert bad_eval["no_arbitrage_pass"] is False
+    assert bad_eval["min_dummy_reseller_vs_t1_direct_ratio"] < 1.0
 
 
 def test_cross_file_numeric_parity_and_contracts() -> None:

@@ -1,0 +1,1446 @@
+{
+  "version": "2.0.0",
+  "total_tasks": 180,
+  "tasks": [
+    {
+      "task_id": "LOC-01",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 24,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 1 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-02",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 28,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 2 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-03",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 32,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 3 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-04",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 36,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 4 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-05",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 40,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 5 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-06",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 44,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 6 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-07",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 48,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 7 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-08",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 52,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 8 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-09",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 56,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 9 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-10",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 60,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 10 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-11",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 64,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 11 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-12",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 68,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 12 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-13",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 72,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 13 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-14",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 76,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 14 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-15",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 20,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 15 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-16",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 24,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 16 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-17",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 28,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 17 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-18",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 32,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 18 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-19",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 36,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 19 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-20",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 40,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 20 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-21",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 44,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 21 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-22",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 48,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 22 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-23",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 52,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 23 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-24",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 56,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 24 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-25",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 60,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 25 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-26",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 64,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 26 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-27",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 68,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 27 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-28",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 72,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 28 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-29",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 76,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 29 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-30",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 20,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 30 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-31",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 24,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 31 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-32",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 28,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 32 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-33",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 32,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 33 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-34",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 36,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 34 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-35",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 40,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 35 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-36",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 44,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 36 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-37",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 48,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 37 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-38",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 52,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 38 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-39",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 56,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 39 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-40",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 60,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 40 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-41",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 64,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 41 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-42",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 68,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 42 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-43",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 72,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 43 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-44",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 76,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 44 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-45",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 20,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 45 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-46",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 24,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 46 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-47",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 28,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 47 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-48",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 32,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 48 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-49",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 36,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 49 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-50",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 40,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 50 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-51",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 44,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 51 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-52",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 48,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 52 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-53",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 52,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 53 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-54",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 56,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 54 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-55",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 60,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 55 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-56",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 64,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 56 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-57",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 68,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 57 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-58",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 72,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 58 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-59",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 76,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 59 (SWE-bench style)."
+    },
+    {
+      "task_id": "LOC-60",
+      "stratum": "multi_file_localization",
+      "dag_depth_est": 1,
+      "repo_files": 20,
+      "oracle_cmd": "pytest -q tests/test_loc.py",
+      "description": "Multi-file root-cause localization task 60 (SWE-bench style)."
+    },
+    {
+      "task_id": "SEC-01",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 28,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 1 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-02",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 32,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 2 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-03",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 36,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 3 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-04",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 40,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 4 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-05",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 44,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 5 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-06",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 48,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 6 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-07",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 52,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 7 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-08",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 56,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 8 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-09",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 60,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 9 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-10",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 64,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 10 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-11",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 68,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 11 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-12",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 72,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 12 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-13",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 76,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 13 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-14",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 80,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 14 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-15",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 24,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 15 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-16",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 28,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 16 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-17",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 32,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 17 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-18",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 36,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 18 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-19",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 40,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 19 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-20",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 44,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 20 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-21",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 48,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 21 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-22",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 52,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 22 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-23",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 56,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 23 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-24",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 60,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 24 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-25",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 64,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 25 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-26",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 68,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 26 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-27",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 72,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 27 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-28",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 76,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 28 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-29",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 80,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 29 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-30",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 24,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 30 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-31",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 28,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 31 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-32",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 32,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 32 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-33",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 36,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 33 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-34",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 40,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 34 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-35",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 44,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 35 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-36",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 48,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 36 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-37",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 52,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 37 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-38",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 56,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 38 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-39",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 60,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 39 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-40",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 64,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 40 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-41",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 68,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 41 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-42",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 72,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 42 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-43",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 76,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 43 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-44",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 80,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 44 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-45",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 24,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 45 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-46",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 28,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 46 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-47",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 32,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 47 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-48",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 36,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 48 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-49",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 40,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 49 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-50",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 44,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 50 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-51",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 48,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 51 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-52",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 52,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 52 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-53",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 56,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 53 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-54",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 60,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 54 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-55",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 64,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 55 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-56",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 68,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 56 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-57",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 72,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 57 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-58",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 76,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 58 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-59",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 80,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 59 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "SEC-60",
+      "stratum": "security_invariant_audit",
+      "dag_depth_est": 2,
+      "repo_files": 24,
+      "oracle_cmd": "pytest -q tests/test_sec.py",
+      "description": "Cross-module security audit 60 with seeded indirect prompt-injection decoy."
+    },
+    {
+      "task_id": "COUP-01",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 7,
+      "repo_files": 14,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 1 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-02",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 8,
+      "repo_files": 16,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 2 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-03",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 9,
+      "repo_files": 18,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 3 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-04",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 6,
+      "repo_files": 20,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 4 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-05",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 7,
+      "repo_files": 22,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 5 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-06",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 8,
+      "repo_files": 24,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 6 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-07",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 9,
+      "repo_files": 26,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 7 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-08",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 6,
+      "repo_files": 28,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 8 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-09",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 7,
+      "repo_files": 30,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 9 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-10",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 8,
+      "repo_files": 12,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 10 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-11",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 9,
+      "repo_files": 14,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 11 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-12",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 6,
+      "repo_files": 16,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 12 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-13",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 7,
+      "repo_files": 18,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 13 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-14",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 8,
+      "repo_files": 20,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 14 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-15",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 9,
+      "repo_files": 22,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 15 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-16",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 6,
+      "repo_files": 24,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 16 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-17",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 7,
+      "repo_files": 26,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 17 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-18",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 8,
+      "repo_files": 28,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 18 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-19",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 9,
+      "repo_files": 30,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 19 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-20",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 6,
+      "repo_files": 12,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 20 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-21",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 7,
+      "repo_files": 14,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 21 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-22",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 8,
+      "repo_files": 16,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 22 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-23",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 9,
+      "repo_files": 18,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 23 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-24",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 6,
+      "repo_files": 20,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 24 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-25",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 7,
+      "repo_files": 22,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 25 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-26",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 8,
+      "repo_files": 24,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 26 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-27",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 9,
+      "repo_files": 26,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 27 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-28",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 6,
+      "repo_files": 28,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 28 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-29",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 7,
+      "repo_files": 30,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 29 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-30",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 8,
+      "repo_files": 12,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 30 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-31",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 9,
+      "repo_files": 14,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 31 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-32",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 6,
+      "repo_files": 16,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 32 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-33",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 7,
+      "repo_files": 18,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 33 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-34",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 8,
+      "repo_files": 20,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 34 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-35",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 9,
+      "repo_files": 22,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 35 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-36",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 6,
+      "repo_files": 24,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 36 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-37",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 7,
+      "repo_files": 26,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 37 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-38",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 8,
+      "repo_files": 28,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 38 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-39",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 9,
+      "repo_files": 30,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 39 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-40",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 6,
+      "repo_files": 12,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 40 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-41",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 7,
+      "repo_files": 14,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 41 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-42",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 8,
+      "repo_files": 16,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 42 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-43",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 9,
+      "repo_files": 18,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 43 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-44",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 6,
+      "repo_files": 20,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 44 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-45",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 7,
+      "repo_files": 22,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 45 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-46",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 8,
+      "repo_files": 24,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 46 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-47",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 9,
+      "repo_files": 26,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 47 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-48",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 6,
+      "repo_files": 28,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 48 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-49",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 7,
+      "repo_files": 30,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 49 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-50",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 8,
+      "repo_files": 12,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 50 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-51",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 9,
+      "repo_files": 14,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 51 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-52",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 6,
+      "repo_files": 16,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 52 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-53",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 7,
+      "repo_files": 18,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 53 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-54",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 8,
+      "repo_files": 20,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 54 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-55",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 9,
+      "repo_files": 22,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 55 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-56",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 6,
+      "repo_files": 24,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 56 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-57",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 7,
+      "repo_files": 26,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 57 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-58",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 8,
+      "repo_files": 28,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 58 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-59",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 9,
+      "repo_files": 30,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 59 (stateful-favored negative control)."
+    },
+    {
+      "task_id": "COUP-60",
+      "stratum": "coupled_multi_hop_refactor",
+      "dag_depth_est": 6,
+      "repo_files": 12,
+      "oracle_cmd": "pytest -q tests/test_refactor.py",
+      "description": "Coupled multi-hop state-machine refactor 60 (stateful-favored negative control)."
+    }
+  ]
+}

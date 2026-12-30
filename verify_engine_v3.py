@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import random
 import re
 from dataclasses import dataclass
@@ -127,6 +128,7 @@ def compute_client_scaling() -> dict[str, Any]:
         })
     s16 = rows[1]
     return {
+        "provenance": "MODELED_ENGINEERING_ESTIMATE",
         "h2_max_streams_per_conn": H2_MAX_STREAMS_PER_CONN,
         "profiles": rows,
         "ram_ratio_ro_vs_cloud_k32": round(local_ro_shared_ram_mib(32) / cloud_client_ram_mib(32), 1),
@@ -522,54 +524,88 @@ def simulate_coupled_waves(seed: int = 20261210) -> dict[str, Any]:
 # 4. Strict No-Arbitrage Pricing Theorem (c_priv=c_out=1.00, Thought Billing, TTL Rent)
 # ---------------------------------------------------------------------------
 
-def verify_no_arbitrage_pricing() -> dict[str, Any]:
-    """
-    Exact Eq. (4) implementation (100% synced with paper text, zero k vs k-1 drift):
-      C_wave = c_pre * L_shared + c_store * L_shared * TTL_min
-               + sum_{i=1}^K [ (1 if i>=2 else 0) * c_sh * L_shared
-                               + c_priv * max(L_priv_i, L_floor)
-                               + c_out * r_out * max(B_out_i + B_thought_i, B_floor) ]
-    Strict Zero-Arbitrage Mode (Primary Recommendation):
-      c_pre = 1.00, c_sh = 0.05 (50% wave * 10% cache), c_priv = 1.00, c_out = 1.00,
-      c_store = 0.002/min (5 min TTL = 0.01x L_shared).
-    Because c_priv = c_out = 1.00x (identical to Tier-1 Direct!), ANY dummy-prefix reseller
-    or wave-splitter strictly pays MORE than Tier-1 Direct for ALL K >= 1, ALL L_priv > 0,
-    and ALL B_out + B_thought >= 0!
-    """
-    r_out = 5.0
-    c_pre, c_sh, c_priv, c_out = 1.00, 0.05, 1.00, 1.00
-    c_store_per_min, ttl_min = 0.002, 5.0
-    l_floor, b_floor = 1.024, 0.128  # in k tokens
+def compute_wave_cost(
+    k: int,
+    l_sh: float,
+    l_privs: list[float],
+    b_outs: list[float],
+    b_thoughts: list[float],
+    *,
+    c_pre: float = 1.00,
+    c_sh: float = 0.05,
+    c_priv: float = 1.00,
+    c_out: float = 1.00,
+    r_out: float = 5.0,
+    c_store_per_min: float = 0.002,
+    ttl_min: float = 5.0,
+    l_floor: float = 1.024,
+    b_floor: float = 0.128,
+    bill_thoughts: bool = True,
+) -> float:
+    """Exact Eq. (4) implementation for a K-shard Tier-2 Flex-Wave."""
+    total = c_pre * l_sh + c_store_per_min * ttl_min * l_sh
+    for i in range(k):
+        sh_read = c_sh * l_sh if i >= 1 else 0.0
+        p_bill = max(l_privs[i], l_floor)
+        thought_term = b_thoughts[i] if bill_thoughts else 0.0
+        o_bill = max(b_outs[i] + thought_term, b_floor)
+        total += sh_read + c_priv * p_bill + c_out * r_out * o_bill
+    return total
 
+
+def compute_t1_direct_cost(
+    l_privs: list[float],
+    b_outs: list[float],
+    b_thoughts: list[float],
+    *,
+    r_out: float = 5.0,
+) -> float:
+    """Uncached Tier-1 Direct cost for K unrelated queries."""
+    return sum(lp + r_out * (bo + bt) for lp, bo, bt in zip(l_privs, b_outs, b_thoughts))
+
+
+def evaluate_pricing_arbitrage(
+    *,
+    c_pre: float = 1.00,
+    c_sh: float = 0.05,
+    c_priv: float = 1.00,
+    c_out: float = 1.00,
+    r_out: float = 5.0,
+    c_store_per_min: float = 0.002,
+    ttl_min: float = 5.0,
+    l_floor: float = 1.024,
+    b_floor: float = 0.128,
+    bill_thoughts_in_wave: bool = True,
+) -> dict[str, Any]:
+    """Evaluate Proposition 1 no-arbitrage and legitimate savings for arbitrary SKU parameters."""
     def wave_cost(k: int, l_sh: float, l_privs: list[float], b_outs: list[float], b_thoughts: list[float]) -> float:
-        total = c_pre * l_sh + c_store_per_min * ttl_min * l_sh
-        for i in range(k):
-            sh_read = c_sh * l_sh if i >= 1 else 0.0
-            p_bill = max(l_privs[i], l_floor)
-            o_bill = max(b_outs[i] + b_thoughts[i], b_floor)
-            total += sh_read + c_priv * p_bill + c_out * r_out * o_bill
-        return total
+        return compute_wave_cost(
+            k, l_sh, l_privs, b_outs, b_thoughts,
+            c_pre=c_pre, c_sh=c_sh, c_priv=c_priv, c_out=c_out,
+            r_out=r_out, c_store_per_min=c_store_per_min, ttl_min=ttl_min,
+            l_floor=l_floor, b_floor=b_floor, bill_thoughts=bill_thoughts_in_wave,
+        )
 
     # 1) Legitimate K=32 IDE Audit (L_shared=64k, L_priv=4k, B_out=0.5k, B_thought=0.5k)
     k = 32
-    t1_cached_legit = (1.0 * 64 + (k - 1) * 0.10 * 64) + k * 4.0 + k * r_out * 1.0 + c_store_per_min * ttl_min * 64
+    t1_cached_legit = (c_pre * 64 + (k - 1) * 0.10 * 64) + k * 4.0 + k * r_out * 1.0 + c_store_per_min * ttl_min * 64
     t2_legit = wave_cost(k, 64.0, [4.0] * k, [0.5] * k, [0.5] * k)
 
     # Legitimate K=100 Full Repo Sweep (L_shared=64k, L_priv=4k, B_out=0.5k, B_thought=0.5k)
     k100 = 100
-    t1_cached_100 = (1.0 * 64 + (k100 - 1) * 0.10 * 64) + k100 * 4.0 + k100 * r_out * 1.0 + c_store_per_min * ttl_min * 64
+    t1_cached_100 = (c_pre * 64 + (k100 - 1) * 0.10 * 64) + k100 * 4.0 + k100 * r_out * 1.0 + c_store_per_min * ttl_min * 64
     t2_legit_100 = wave_cost(k100, 64.0, [4.0] * k100, [0.5] * k100, [0.5] * k100)
 
     # 2) Exhaustive Adversarial Sweep at BINDING L_shared = 3 * L_priv across K in [8, 32, 100, 500],
     #    B_out in [0.5, 2.0, 4.0], B_thought in [0.0, 4.0] -> must STRICTLY exceed T1 Direct!
     min_dummy_ratio_vs_t1 = float("inf")
-    worst_case = {}
+    worst_case: dict[str, Any] = {}
     for kk in (8, 32, 100, 500):
         for lp in (2.0, 4.0, 8.0, 16.0):
             l_bind = 3.0 * lp  # exact binding 75% shared ratio
             for bo in (0.5, 2.0, 4.0):
                 for bt in (0.0, 4.0):
-                    t1_dir = kk * (lp + r_out * (bo + bt))
+                    t1_dir = compute_t1_direct_cost([lp] * kk, [bo] * kk, [bt] * kk, r_out=r_out)
                     t2_dum = wave_cost(kk, l_bind, [lp] * kk, [bo] * kk, [bt] * kk)
                     rat = t2_dum / t1_dir
                     if rat < min_dummy_ratio_vs_t1:
@@ -577,16 +613,14 @@ def verify_no_arbitrage_pricing() -> dict[str, Any]:
                         worst_case = {"k": kk, "l_priv": lp, "l_shared_bind": l_bind, "b_out": bo, "b_thought": bt, "ratio": round(rat, 4)}
 
     # 3) Thought-token hiding attack (10 visible tokens + 4,000 hidden thought tokens)
-    t1_thought_attack = 8 * (4.0 + r_out * 4.01)
+    t1_thought_attack = compute_t1_direct_cost([4.0] * 8, [0.01] * 8, [4.0] * 8, r_out=r_out)
     t2_thought_attack = wave_cost(8, 12.0, [4.0] * 8, [0.01] * 8, [4.0] * 8)
 
     # 4) Ghost-shard attack (1 real 8k/1.5k + 7 padded 4k/0.128k shards + 24k dummy prefix)
-    t1_single = 8.0 + r_out * 1.5
+    t1_single = compute_t1_direct_cost([8.0], [1.5], [0.0], r_out=r_out)
     t2_ghost = wave_cost(8, 24.0, [8.0] + [4.0] * 7, [1.5] + [0.01] * 7, [0.0] * 8)
 
-    # 5) Jan 12, 2027 Gemini 4+ explicit cache-write pricing (c_pre = 1.25x):
-    #    Higher c_pre strictly STRENGTHENS Proposition 1 (Delta C increases by +0.25 * L_shared)
-    #    while amortizing across K=32..100 shards (+0.0078x..+0.0025x per shard).
+    # 5) Jan 12, 2027 Gemini 4+ cache-write pricing (c_pre = 1.25x):
     c_pre_27 = 1.25
     t1_cached_32_27 = t1_cached_legit + (c_pre_27 - c_pre) * 64.0
     t2_legit_32_27 = t2_legit + (c_pre_27 - c_pre) * 64.0
@@ -598,14 +632,16 @@ def verify_no_arbitrage_pricing() -> dict[str, Any]:
             l_bind = 3.0 * lp
             for bo in (0.5, 2.0, 4.0):
                 for bt in (0.0, 4.0):
-                    t1_dir = kk * (lp + r_out * (bo + bt))
+                    t1_dir = compute_t1_direct_cost([lp] * kk, [bo] * kk, [bt] * kk, r_out=r_out)
                     t2_dum_27 = wave_cost(kk, l_bind, [lp] * kk, [bo] * kk, [bt] * kk) + (c_pre_27 - c_pre) * l_bind
                     min_dummy_ratio_27 = min(min_dummy_ratio_27, t2_dum_27 / t1_dir)
 
     return {
         "pricing_params": {
             "c_pre": c_pre, "c_pre_jan2027": c_pre_27, "c_sh": c_sh, "c_priv": c_priv, "c_out": c_out,
-            "r_out": r_out, "c_store_per_min": c_store_per_min, "ttl_min": ttl_min, "l_floor_tok": 1024, "b_floor_tok": 128,
+            "r_out": r_out, "c_store_per_min": c_store_per_min, "ttl_min": ttl_min,
+            "l_floor_tok": int(round(l_floor * 1000)), "b_floor_tok": int(round(b_floor * 1000)),
+            "bill_thoughts_in_wave": bill_thoughts_in_wave,
         },
         "legit_k32_t1_cached_units": round(t1_cached_legit, 1),
         "legit_k32_t2_wave_units": round(t2_legit, 1),
@@ -623,8 +659,18 @@ def verify_no_arbitrage_pricing() -> dict[str, Any]:
             "legit_k100_discount_pct": round((1.0 - t2_legit_100_27 / t1_cached_100_27) * 100.0, 1),
             "min_dummy_reseller_vs_t1_direct_ratio": round(min_dummy_ratio_27, 4),
         },
-        "no_arbitrage_pass": (min_dummy_ratio_vs_t1 > 1.0) and (min_dummy_ratio_27 > min_dummy_ratio_vs_t1) and (t2_thought_attack > t1_thought_attack) and (t2_ghost > t1_single),
+        "no_arbitrage_pass": (
+            (min_dummy_ratio_vs_t1 > 1.0)
+            and (min_dummy_ratio_27 > min_dummy_ratio_vs_t1 if c_pre < c_pre_27 else min_dummy_ratio_27 > 1.0)
+            and (t2_thought_attack > t1_thought_attack)
+            and (t2_ghost > t1_single)
+        ),
     }
+
+
+def verify_no_arbitrage_pricing() -> dict[str, Any]:
+    """Run Proposition 1 no-arbitrage verification with the canonical SKU parameters."""
+    return evaluate_pricing_arbitrage()
 
 
 FORBIDDEN_PATTERNS = [
@@ -646,11 +692,28 @@ FORBIDDEN_PATTERNS = [
 ]
 
 
+OPSEC_SKIP_DIRS = frozenset({
+    ".pytest_cache",
+    ".git",
+    ".venv",
+    "venv",
+    "__pycache__",
+    ".mypy_cache",
+    ".ruff_cache",
+})
+
+
 def run_opsec_scan() -> dict[str, Any]:
     leaks = []
     scanned = 0
-    for path in sorted(PAPER_DIR.rglob("*")):
-        if path.is_dir() or path.name in ("verify_cloud_workers_paper.py", "verify_engine.py", "verify_engine_v3.py", "verification_summary.json"):
+    candidate_paths: list[Path] = []
+    for dirpath, dirnames, filenames in os.walk(PAPER_DIR):
+        dirnames[:] = sorted(d for d in dirnames if d not in OPSEC_SKIP_DIRS)
+        base = Path(dirpath)
+        for fname in sorted(filenames):
+            candidate_paths.append(base / fname)
+    for path in sorted(candidate_paths):
+        if path.name in ("verify_cloud_workers_paper.py", "verify_engine.py", "verify_engine_v3.py", "verification_summary.json"):
             continue
         if path.suffix.lower() not in {".md", ".tex", ".bib", ".svg", ".txt", ".yml", ".yaml", ".cff"}:
             continue
