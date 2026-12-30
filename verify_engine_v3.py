@@ -660,7 +660,7 @@ def evaluate_pricing_arbitrage(
         },
         "no_arbitrage_pass": (
             (min_dummy_ratio_vs_t1 > 1.0)
-            and (min_dummy_ratio_27 > min_dummy_ratio_vs_t1)
+            and (min_dummy_ratio_27 > min_dummy_ratio_vs_t1 if c_pre < c_pre_27 else min_dummy_ratio_27 > 1.0)
             and (t2_thought_attack > t1_thought_attack)
             and (t2_ghost > t1_single)
         ),

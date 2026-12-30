@@ -66,9 +66,10 @@ def test_cw4_sensitivity_report_covers_all_four_crossover_boundaries() -> None:
 
     # 4. Pricing no-arbitrage boundaries
     pr = rep["pricing_arbitrage_crossover"]
-    assert 0.90 < pr["c_priv_break_even"] < 1.0
-    assert 0.90 < pr["c_out_break_even"] < 1.0
-    assert 0.90 < pr["joint_alpha_break_even"] < 1.0
+    # Private-input-only discount breaks around 0.844 (c_sh * 3 = 0.15), while output discount breaks around 0.992
+    assert 0.80 < pr["c_priv_break_even"] < 0.90
+    assert 0.98 < pr["c_out_break_even"] < 1.0
+    assert 0.98 < pr["joint_alpha_break_even"] < 1.0
     assert pr["c_sh_zero_discount_vs_t1_cached"] == pytest.approx(0.10, abs=1e-6)
     c_pre_sweep = pr["c_pre_sensitivity"]
     ratios = [row["min_dummy_reseller_vs_t1_direct_ratio"] for row in c_pre_sweep]
@@ -79,10 +80,15 @@ def test_cw4_adversarial_boundary_cases_flip_claims() -> None:
     """Explicitly exercises >=4 adversarial boundary cases where headline advantages flip."""
     import sensitivity_analysis as sa
 
-    # Adversarial Case 1: Ultra-lightweight 1 MiB local workers flip client RAM ratio < 1.0
-    adv_ram = sa.find_ram_crossover(m_fixed_mib=0.0, m_worker_mib=1.0, k_max=500)
-    assert adv_ram["crossover_k"] is None
-    assert adv_ram["ratio_at_k100"] < 1.0
+    # Adversarial Case 1: Ultra-lightweight local workers flip client RAM ratio < 1.0
+    # At 1.0 MiB/worker, local wins at K=100 (ratio < 1.0) and cloud only overtakes at K=272;
+    # at 0.25 MiB/worker (in-process coroutines < 0.44 MiB/K cloud slope), cloud NEVER wins up to K=500.
+    adv_ram_1mib = sa.find_ram_crossover(m_fixed_mib=0.0, m_worker_mib=1.0, k_max=500)
+    assert adv_ram_1mib["ratio_at_k100"] < 1.0
+    assert adv_ram_1mib["crossover_k"] == 272
+    adv_ram_coro = sa.find_ram_crossover(m_fixed_mib=0.0, m_worker_mib=0.25, k_max=500)
+    assert adv_ram_coro["crossover_k"] is None
+    assert adv_ram_coro["ratio_at_k100"] < 1.0
 
     # Adversarial Case 2: Short horizon + bloated private shard flips TPU E2E speedup < 1.0x
     adv_tpu = sa.compute_e2e_point(

@@ -20,6 +20,7 @@ from verify_parity_v4 import (
 )
 from svg_builder_v3 import generate_svgs
 from empirical_bench_audit import audit_empirical_dataset
+from sensitivity_analysis import compute_sensitivity_report
 
 
 def main() -> int:
@@ -34,6 +35,7 @@ def main() -> int:
     bibtex = check_bibtex_parity(PAPER_DIR)
     alg = check_algebraic_zero_arbitrage(pricing)
     empirical = audit_empirical_dataset()
+    sensitivity = compute_sensitivity_report()
 
     all_ok = (
         opsec["leak_count"] == 0
@@ -43,6 +45,7 @@ def main() -> int:
         and bibtex["pass"]
         and alg["pass"]
         and empirical["ok"]
+        and sensitivity["ok"]
     )
     summary = {
         "ok": all_ok,
@@ -58,6 +61,7 @@ def main() -> int:
         "bibtex_parity": bibtex,
         "algebraic_zero_arbitrage": alg,
         "empirical_benchmark_audit": empirical,
+        "sensitivity_analysis": sensitivity,
     }
     (PAPER_DIR / "verification_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps({
@@ -71,6 +75,7 @@ def main() -> int:
         "no_arbitrage_min_ratio": pricing["min_dummy_reseller_vs_t1_direct_ratio"],
         "empirical_benchmark_ok": empirical["ok"],
         "empirical_total_calls": empirical.get("combined", {}).get("total_api_calls"),
+        "sensitivity_analysis_ok": sensitivity["ok"],
     }, indent=2))
     return 0 if summary["ok"] else 1
 
