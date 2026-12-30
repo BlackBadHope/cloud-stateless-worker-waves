@@ -21,6 +21,7 @@ from verify_parity_v4 import (
 from svg_builder_v3 import generate_svgs
 from empirical_bench_audit import audit_empirical_dataset
 from sensitivity_analysis import compute_sensitivity_report
+from verify_external_facts import verify_external_facts_registry
 
 
 def main() -> int:
@@ -36,6 +37,7 @@ def main() -> int:
     alg = check_algebraic_zero_arbitrage(pricing)
     empirical = audit_empirical_dataset()
     sensitivity = compute_sensitivity_report()
+    external_facts = verify_external_facts_registry()
 
     all_ok = (
         opsec["leak_count"] == 0
@@ -46,6 +48,7 @@ def main() -> int:
         and alg["pass"]
         and empirical["ok"]
         and sensitivity["ok"]
+        and external_facts["ok"]
     )
     summary = {
         "ok": all_ok,
@@ -62,6 +65,7 @@ def main() -> int:
         "algebraic_zero_arbitrage": alg,
         "empirical_benchmark_audit": empirical,
         "sensitivity_analysis": sensitivity,
+        "external_facts_audit": external_facts,
     }
     (PAPER_DIR / "verification_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps({
@@ -76,6 +80,8 @@ def main() -> int:
         "empirical_benchmark_ok": empirical["ok"],
         "empirical_total_calls": empirical.get("combined", {}).get("total_api_calls"),
         "sensitivity_analysis_ok": sensitivity["ok"],
+        "external_facts_ok": external_facts["ok"],
+        "external_facts_discrepancies": external_facts["discrepancy_count"],
     }, indent=2))
     return 0 if summary["ok"] else 1
 
