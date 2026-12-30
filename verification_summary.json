@@ -836,7 +836,7 @@
     "fig3_missing_middle_waves.svg"
   ],
   "opsec_scan": {
-    "scanned_files": 12,
+    "scanned_files": 11,
     "leak_count": 0,
     "leaks": []
   },

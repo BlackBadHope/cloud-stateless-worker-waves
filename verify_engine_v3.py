@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import random
 import re
 from dataclasses import dataclass
@@ -691,11 +692,28 @@ FORBIDDEN_PATTERNS = [
 ]
 
 
+OPSEC_SKIP_DIRS = frozenset({
+    ".pytest_cache",
+    ".git",
+    ".venv",
+    "venv",
+    "__pycache__",
+    ".mypy_cache",
+    ".ruff_cache",
+})
+
+
 def run_opsec_scan() -> dict[str, Any]:
     leaks = []
     scanned = 0
-    for path in sorted(PAPER_DIR.rglob("*")):
-        if path.is_dir() or path.name in ("verify_cloud_workers_paper.py", "verify_engine.py", "verify_engine_v3.py", "verification_summary.json"):
+    candidate_paths: list[Path] = []
+    for dirpath, dirnames, filenames in os.walk(PAPER_DIR):
+        dirnames[:] = sorted(d for d in dirnames if d not in OPSEC_SKIP_DIRS)
+        base = Path(dirpath)
+        for fname in sorted(filenames):
+            candidate_paths.append(base / fname)
+    for path in sorted(candidate_paths):
+        if path.name in ("verify_cloud_workers_paper.py", "verify_engine.py", "verify_engine_v3.py", "verification_summary.json"):
             continue
         if path.suffix.lower() not in {".md", ".tex", ".bib", ".svg", ".txt", ".yml", ".yaml", ".cff"}:
             continue

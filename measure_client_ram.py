@@ -15,10 +15,11 @@ import ctypes
 import json
 import os
 import platform
+import queue
 import re
 import subprocess
 import sys
-import time
+import threading
 from pathlib import Path
 from typing import Any, Sequence
 
@@ -239,10 +240,26 @@ def fit_affine_ram_model(samples: Sequence[tuple[int, float]]) -> dict[str, floa
 
 def _wait_ready(proc: subprocess.Popen[str], timeout_s: float = 10.0) -> str:
     assert proc.stdout is not None
-    deadline = time.monotonic() + timeout_s
-    line = proc.stdout.readline()
-    if not line and time.monotonic() >= deadline:
+    if timeout_s <= 0:
         raise TimeoutError(f"Child process pid={proc.pid} did not emit READY within {timeout_s}s")
+    stdout = proc.stdout
+    q: queue.Queue[str] = queue.Queue(maxsize=1)
+
+    def _reader() -> None:
+        try:
+            q.put(stdout.readline())
+        except Exception:
+            q.put("")
+
+    reader_thread = threading.Thread(target=_reader, daemon=True)
+    reader_thread.start()
+    try:
+        line = q.get(timeout=timeout_s)
+    except queue.Empty:
+        raise TimeoutError(
+            f"Child process pid={proc.pid} did not emit READY within {timeout_s}s"
+        ) from None
+    reader_thread.join(timeout=0.1)
     if not line.startswith("READY"):
         raise RuntimeError(f"Unexpected child startup line from pid={proc.pid}: {line!r}")
     return line.strip()
