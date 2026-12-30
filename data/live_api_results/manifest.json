@@ -1,11 +1,44 @@
 {
   "dataset": "companion_live_api_microbenchmark_gemini_3_8_flash",
-  "date_collected": "2026-12",
+  "date_collected": "2026-12-08",
+  "capture_window_utc": {
+    "start": "2026-12-08T04:36:52Z",
+    "end": "2026-12-08T07:06:13Z",
+    "source": "Filesystem creation/modification timestamps of archived raw JSONL logs (protocol_a_live_n180.jsonl and protocol_b_live_n80.jsonl); per-call wall timestamps were not persisted inside individual JSONL records."
+  },
+  "model_id": "gemini-3.8-flash",
   "model_snapshot": "gemini-3.8-flash",
+  "model_version": "gemini-3.8-flash",
+  "model_version_granularity": "Dataset-level GA model alias via Gemini Developer REST API v1beta/interactions; provider response-header build revision was not persisted per JSONL row.",
+  "api_endpoint": "Gemini Developer REST API v1beta/interactions (Standard Tier-1, thinking_level=low)",
   "billing_regime": "Standard Tier-1 Direct/Cached API rates",
+  "harness_path": "benchmarks/stateless_fanout_bench",
+  "harness_note": "Clean-room Apache-2.0 benchmark protocol, statistical primitives, 180-task scaffold, and fail-closed API/replay adapters bundled in benchmarks/stateless_fanout_bench/. RunTelemetry defines timestamp_utc, model_version, and provider_request_id with fail-closed require_live_provenance() validation for future live runs; the original ad-hoc live REST runner script was not archived with the raw JSONL dataset.",
+  "per_call_timestamps_recorded": false,
+  "provider_request_ids_recorded": false,
+  "per_call_model_version_recorded": false,
+  "historical_jsonl_immutable": true,
+  "provenance_limitation": "Original raw JSONL logs persisted per-run/per-call latency (wall_ms/latency_ms), token usage, realized USD, HTTP 429 counts, and executable pass/fail verdicts, but did not persist per-call UTC wall timestamps, raw provider HTTP request_ids, or per-response model_version headers. Historical JSONL records are preserved byte-identical without retroactive fabrication; capturing per-call timestamps and provider request_ids requires re-running the paid live API benchmark with the upgraded RunTelemetry schema.",
   "total_api_calls": 2357,
   "total_usd_approx": 5.85,
   "sanitization": "Zero PII, zero API keys, zero local paths; numeric telemetry and anonymized task/incident IDs only.",
+  "precheck_and_audit_files": [
+    {
+      "name": "protocol_a_precheck.json",
+      "description": "180/180 buggy-fail & gold-pass pytest pre-flight verification across LOC/SEC/COUP",
+      "sha256": "bf565b86c2c6cb60988ccf0a8a53e0652565010cfd0cdc743c68eea913734a6e"
+    },
+    {
+      "name": "protocol_b_precheck.json",
+      "description": "80/80 broken-fail & gold-pass LIVE_PROOF, 112,000-pair anti-leakage gate, and Model2Vec v2 transfer check",
+      "sha256": "cbd4688d20819204265134f92e5fb9117713dc547db2a9715cbc4d5b0467c6c5"
+    },
+    {
+      "name": "live_public_api_full_audit.json",
+      "description": "Complete Protocol A (ITT + API-OK) and Protocol B (6-arm + cascade + IUT + NMLS) audit summary",
+      "sha256": "f77f930462a770a1342b5fe43287c2d5d7ab6e9b79f0300fa8ae33a459191da3"
+    }
+  ],
   "files": [
     {
       "name": "protocol_a_live_n180.jsonl",

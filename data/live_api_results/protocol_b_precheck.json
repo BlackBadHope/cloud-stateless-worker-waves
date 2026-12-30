@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "n_incidents": 80,
+  "domains_count": 20,
+  "live_proof_broken_fail_all": true,
+  "live_proof_gold_pass_all": true,
+  "anti_leakage_gate": {
+    "cards_checked": 1400,
+    "pairs_checked": 112000,
+    "max_j3": 0.01176,
+    "max_j3_limit": 0.08,
+    "max_j3_pair": [
+      "PB-054",
+      "ARCH_SCIENTIFIC_EXPERIMENTAL::DOM_CLOUDFLARE_WORKERS_DO"
+    ],
+    "max_5gram_overlap": 0.0,
+    "max_5gram_limit": 0.02,
+    "verdict": "PASS"
+  },
+  "live_model2vec_v2_transfer": {
+    "router_mode": "model2vec_active",
+    "domain_top1_hits": 43,
+    "domain_top1_rate": 0.5375,
+    "ood_fallback_count": 0,
+    "cpu_p50_ms": 3.725,
+    "cpu_p95_ms": 4.428
+  },
+  "output_path": "live_api_results/anonymized_artifact.json",
+  "output_sha256": "6590849bdac4fc7a"
+}

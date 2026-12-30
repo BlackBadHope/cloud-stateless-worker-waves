@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "total_tasks": 180,
+  "strata": {
+    "LOC": 60,
+    "SEC": 60,
+    "COUP": 60
+  },
+  "all_180_buggy_fail_pytest": true,
+  "all_180_gold_pass_pytest": true,
+  "output_path": "live_api_results/anonymized_artifact.json",
+  "output_sha256": "82d942d2d635ad40"
+}
