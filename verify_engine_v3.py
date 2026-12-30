@@ -127,6 +127,7 @@ def compute_client_scaling() -> dict[str, Any]:
         })
     s16 = rows[1]
     return {
+        "provenance": "MODELED_ENGINEERING_ESTIMATE",
         "h2_max_streams_per_conn": H2_MAX_STREAMS_PER_CONN,
         "profiles": rows,
         "ram_ratio_ro_vs_cloud_k32": round(local_ro_shared_ram_mib(32) / cloud_client_ram_mib(32), 1),
