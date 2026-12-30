@@ -1,0 +1,24 @@
+{
+  "dataset": "companion_live_api_microbenchmark_gemini_3_8_flash",
+  "date_collected": "2026-12",
+  "model_snapshot": "gemini-3.8-flash",
+  "billing_regime": "Standard Tier-1 Direct/Cached API rates",
+  "total_api_calls": 2357,
+  "total_usd_approx": 5.85,
+  "sanitization": "Zero PII, zero API keys, zero local paths; numeric telemetry and anonymized task/incident IDs only.",
+  "files": [
+    {
+      "name": "protocol_a_live_n180.jsonl",
+      "records": 360,
+      "paired_tasks": 180,
+      "api_calls": 1877,
+      "sha256": "117cf500a4b705f1e2e81fa02a612deaa7a04c05fb5fbfc26aa2426703663088"
+    },
+    {
+      "name": "protocol_b_live_n80.jsonl",
+      "records": 480,
+      "api_calls": 480,
+      "sha256": "ade79417237dbf4a1d2a76090f5289314f17423c833b4cbff1c039bf58624d3f"
+    }
+  ]
+}
