@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "access_date_utc": "2026-12-30",
+  "audit_note": "All URLs below were live-fetched via HTTP GET on 2026-12-30 UTC. Discrepancies against paper.md/main.tex/README.md/executive_memo_antigravity_pm.md are logged transparently without altering manuscript claims prior to owner approval.",
+  "claims": [
+    {
+      "claim_id": "gemini4_jan2027_cache_write_125x",
+      "topic": "Gemini 4 January 12, 2027 cache-write pricing and opt-out",
+      "paper_claim": "Google's announced Jan 12, 2027 c_pre = 1.25x explicit cache-write fee with 95% read discount (0.05x).",
+      "verification_status": "PARTIAL_DISCREPANCY",
+      "access_date_utc": "2026-12-30",
+      "official_urls": [
+        "https://aistudio.google.com/docs/caching.md",
+        "https://aistudio.google.com/docs/pricing.md",
+        "https://aistudio.google.com/docs/changelog.md",
+        "https://ai.google.dev/gemini-api/docs/caching",
+        "https://ai.google.dev/gemini-api/docs/pricing",
+        "https://ai.google.dev/gemini-api/docs/changelog"
+      ],
+      "official_fact_summary": "Official Google docs (December 11, 2026 release note and Context Caching guide) confirm that starting January 12, 2027, cache writes on all Gemini 4 models cost 1.25x the service tier's base input rate with a default minimum 5-minute TTL for the 95% read discount (0.05x). However, official docs explicitly state 'All Gemini 4 models support implicit caching only' (explicit CachedContent objects are only supported on older Gemini 3 / 2.5 generateContent models), and callers opt out of paid implicit cache writes per turn via cache_control={\"mode\": \"off\"} (paying 1.0x base input while still allowing cached-read lookups for already-cached prefixes).",
+      "discrepancy": "paper.md, main.tex, README.md, and executive_memo_antigravity_pm.md label the January 12, 2027 1.25x rate an 'explicit cache-write fee', whereas official Google docs state Gemini 4 uses implicit caching only with default 1.25x implicit cache writes and per-turn cache_control={\"mode\": \"off\"} opt-out. The numerical c_pre = 1.25x sensitivity check in verify_engine_v3.py remains mathematically valid, while the prose wording awaits owner approval."
+    },
+    {
+      "claim_id": "gemini4_implicit_cache_95pct_read",
+      "topic": "Gemini 4 implicit context caching 95% read discount",
+      "paper_claim": "Gemini 4+ 95% implicit cache reads (c_sh = 0.05x).",
+      "verification_status": "VERIFIED",
+      "access_date_utc": "2026-12-30",
+      "official_urls": [
+        "https://aistudio.google.com/docs/caching.md",
+        "https://aistudio.google.com/docs/pricing.md"
+      ],
+      "official_fact_summary": "Official Context Caching docs confirm cached input tokens cost 95% less (0.05x) on Gemini 4 models (minimum 4,096 input tokens, no separate storage fee), compared to up to 90% less on Gemini 3 and 2.5 models.",
+      "discrepancy": ""
+    },
+    {
+      "claim_id": "gemini_flex_inference_50pct",
+      "topic": "Gemini Flex inference tier 50% discount",
+      "paper_claim": "Flex inference (synchronous sheddable 50% discount tier).",
+      "verification_status": "VERIFIED",
+      "access_date_utc": "2026-12-30",
+      "official_urls": [
+        "https://aistudio.google.com/docs/flex-inference.md",
+        "https://ai.google.dev/gemini-api/docs/flex-inference"
+      ],
+      "official_fact_summary": "Official Flex inference docs confirm the Gemini Flex API offers a 50% cost reduction compared to standard rates for synchronous latency-tolerant workloads in exchange for variable latency and best-effort availability.",
+      "discrepancy": ""
+    },
+    {
+      "claim_id": "gemini_batch_api_50pct_24h",
+      "topic": "Gemini Batch API 50% discount and 24-hour target turnaround",
+      "paper_claim": "Gemini Batch API (50% off, asynchronous 24-hour target turnaround, non-SLA).",
+      "verification_status": "VERIFIED",
+      "access_date_utc": "2026-12-30",
+      "official_urls": [
+        "https://aistudio.google.com/docs/batch-api.md",
+        "https://ai.google.dev/gemini-api/docs/batch-api"
+      ],
+      "official_fact_summary": "Official Batch API docs confirm asynchronous batch processing at 50% of standard cost with a 24-hour target turnaround time.",
+      "discrepancy": ""
+    },
+    {
+      "claim_id": "gemini_deferred_tier_nov2026",
+      "topic": "Deferred tier GA November 16, 2026 claim",
+      "paper_claim": "Deferred tier (GA November 16, 2026; 50% discount for background agent turns in Interactions API / ADK).",
+      "verification_status": "UNVERIFIED_IN_PUBLIC_AI_STUDIO_DOCS",
+      "access_date_utc": "2026-12-30",
+      "official_urls": [
+        "https://aistudio.google.com/docs/changelog.md",
+        "https://aistudio.google.com/llms.txt"
+      ],
+      "official_fact_summary": "Live fetch on 2026-12-30 showed HTTP 404 for aistudio.google.com/docs/deferred-inference.md and deferred.md, and zero occurrences of 'November 16, 2026' or 'Deferred tier' in aistudio.google.com/docs/changelog.md. Upstream SDK types include 'deferred' in ServiceTier alongside 'flex' | 'standard' | 'priority', but no standalone public AI Studio pricing or GA date page was verified.",
+      "discrepancy": "The specific GA date (November 16, 2026) and 50% discount documentation URL for 'Deferred tier' could not be independently verified in public AI Studio Developer API docs on 2026-12-30. Flagged for owner citation or wording confirmation without altering paper text."
+    },
+    {
+      "claim_id": "tpu_v5p_specs",
+      "topic": "Cloud TPU v5p hardware specifications",
+      "paper_claim": "Cloud TPU v5p: 95 GiB HBM per chip, 2,765 GB/s HBM bandwidth, 459 TFLOPS BF16 per chip.",
+      "verification_status": "VERIFIED",
+      "access_date_utc": "2026-12-30",
+      "official_urls": [
+        "https://docs.cloud.google.com/tpu/docs/v5p",
+        "https://docs.cloud.google.com/tpu/docs/system-architecture-tpu-vm"
+      ],
+      "official_fact_summary": "Official Google Cloud TPU v5p documentation confirms 95 GiB HBM, 2,765 GB/s HBM bandwidth, and 459 TFLOPS BF16 per chip.",
+      "discrepancy": ""
+    },
+    {
+      "claim_id": "tpu_v6e_trillium_specs",
+      "topic": "Cloud TPU v6e (Trillium) hardware specifications",
+      "paper_claim": "Cloud TPU v6e (Trillium): 32 GiB HBM per chip (31.25 GiB usable modeled), 1,638 GB/s HBM bandwidth, 918 TFLOPS BF16, 1,836 TOPS INT8 per chip.",
+      "verification_status": "VERIFIED",
+      "access_date_utc": "2026-12-30",
+      "official_urls": [
+        "https://docs.cloud.google.com/tpu/docs/v6e",
+        "https://docs.cloud.google.com/tpu/docs/system-architecture-tpu-vm"
+      ],
+      "official_fact_summary": "Official Google Cloud TPU v6e (Trillium) documentation confirms 32 GiB HBM (modeled conservatively as 31.25 GiB usable), 1,638 GB/s HBM bandwidth, 918 TFLOPS BF16, and 1,836 TOPS INT8 per chip.",
+      "discrepancy": ""
+    }
+  ]
+}
